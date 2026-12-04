@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>hachune miku</title>
+  <link rel="icon" type="image/webp" href="hachunemikufavic.webp">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: white;
+      overflow: hidden;
+    }
+
+    #imag {
+      width: 300px;
+      height: auto;
+      cursor: pointer;
+    }
+
+    #mvorpvidkthedifference {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: black;
+    }
+
+    body.vidplaying {
+      background: black;
+    }
+
+    #hachunemiku {
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <button id="hachunemiku" aria-label="hachune miku">
+    <img id="imag" src="hachunemiku.webp" alt="hachune miku">
+  </button>
+
+  <video
+    id="mvorpvidkthedifference"
+    src="./sm982882.mp4"
+    preload="auto"
+    playsinline
+    hidden>
+  </video>
+
+  <script>
+    const button = document.getElementById("hachunemiku");
+    const video = document.getElementById("mvorpvidkthedifference");
+
+    button.addEventListener("click", () => {
+      document.body.classList.add("vidplaying");
+      button.hidden = true;
+      video.hidden = false;
+
+      video.play().catch(error => {
+        console.error("Video playback failed:", error);
+      });
+    });
+  </script>
+
+</body>
+</html>
